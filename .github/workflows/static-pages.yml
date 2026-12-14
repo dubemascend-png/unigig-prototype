@@ -23,14 +23,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure and enable GitHub Pages
+
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Upload static website
+
+      - name: Build deployable site
+        run: |
+          mkdir -p _site
+          cp site/home.html _site/index.html
+          touch _site/.nojekyll
+
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - name: Deploy to GitHub Pages
+          path: _site
+
+      - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
